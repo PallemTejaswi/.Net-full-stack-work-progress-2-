@@ -1,0 +1,722 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartAuth - Authentication Website</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f4f8f6;
+    min-height: 100vh;
+}
+
+/* LOGIN AND REGISTER */
+
+.auth-screen {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #dceee5, #dce6fa);
+}
+
+.auth-box {
+    background: white;
+    width: 400px;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.12);
+    animation: appear 0.5s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.logo {
+    color: #16845d;
+    font-size: 28px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: gray;
+    margin-bottom: 25px;
+}
+
+.input-group {
+    margin-bottom: 16px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #16845d;
+}
+
+button {
+    padding: 12px 22px;
+    background: #16845d;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #106846;
+    transform: translateY(-2px);
+}
+
+.auth-box button {
+    width: 100%;
+}
+
+.switch {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+a {
+    color: #16845d;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.message {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.error { color: red; }
+.success { color: green; }
+
+.hidden {
+    display: none !important;
+}
+
+/* FULL HOME PAGE */
+
+#homePage {
+    min-height: 100vh;
+    background: white;
+    animation: appear 0.5s ease;
+}
+
+/* NAVBAR */
+
+.navbar {
+    width: 100%;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #16845d;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #333;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.nav-links a:hover {
+    color: #16845d;
+}
+
+.logout-btn {
+    padding: 10px 20px;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 530px;
+    padding: 80px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    background: linear-gradient(120deg, #e7f6ed, #e8efff);
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    color: #183c30;
+    margin-bottom: 20px;
+}
+
+.hero-content h1 span {
+    color: #16845d;
+}
+
+.hero-content p {
+    font-size: 17px;
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.hero-content .welcome {
+    color: #16845d;
+    font-weight: bold;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.hero-image {
+    font-size: 160px;
+    text-align: center;
+}
+
+/* SECTIONS */
+
+.section {
+    padding: 75px 10%;
+    text-align: center;
+}
+
+.section h2 {
+    font-size: 32px;
+    color: #183c30;
+    margin-bottom: 15px;
+}
+
+.section-description {
+    color: #777;
+    line-height: 1.8;
+    max-width: 650px;
+    margin: 0 auto 35px;
+}
+
+/* CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    padding: 30px 22px;
+    background: #f5faf7;
+    border-radius: 12px;
+    transition: 0.3s;
+    border: 1px solid #e5eee8;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.card .icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #16845d;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #666;
+    line-height: 1.7;
+}
+
+/* ABOUT */
+
+.about {
+    background: #f3f8f5;
+}
+
+/* CONTACT */
+
+.contact {
+    background: #e7f5ec;
+}
+
+.contact p {
+    color: #555;
+    line-height: 2;
+}
+
+/* FOOTER */
+
+footer {
+    background: #183c30;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 18px;
+        padding: 18px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 60px 7%;
+    }
+
+    .hero-content h1 {
+        font-size: 34px;
+    }
+
+    .hero-image {
+        font-size: 100px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- REGISTRATION PAGE -->
+
+<div class="auth-screen hidden" id="registerPage">
+
+    <div class="auth-box">
+
+        <div class="logo">SmartAuth</div>
+
+        <h2>Create Account</h2>
+        <p class="subtitle">Register to get started</p>
+
+        <form id="registerForm">
+
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" id="name" placeholder="Enter your name" required>
+            </div>
+
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" id="email" placeholder="Enter email" required>
+            </div>
+
+            <div class="input-group">
+                <label>Phone Number</label>
+                <input type="tel" id="phone" pattern="[0-9]{10}"
+                placeholder="Enter 10 digit number" required>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password"
+                placeholder="Create password" minlength="6" required>
+            </div>
+
+            <div class="input-group">
+                <label>Confirm Password</label>
+                <input type="password" id="confirmPassword"
+                placeholder="Confirm password" required>
+            </div>
+
+            <button type="submit">Register Now</button>
+
+        </form>
+
+        <p class="message" id="registerMessage"></p>
+
+        <div class="switch">
+            Already have an account?
+            <a onclick="showPage('loginPage')">Login</a>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- LOGIN PAGE -->
+
+<div class="auth-screen" id="loginPage">
+
+    <div class="auth-box">
+
+        <div class="logo">SmartAuth</div>
+
+        <h2>Welcome Back!</h2>
+        <p class="subtitle">Login to your account</p>
+
+        <form id="loginForm">
+
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" id="loginEmail"
+                placeholder="Enter registered email" required>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword"
+                placeholder="Enter password" required>
+            </div>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p class="message" id="loginMessage"></p>
+
+        <div class="switch">
+            Don't have an account?
+            <a onclick="showPage('registerPage')">Register</a>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- FULL HOME PAGE -->
+
+<div id="homePage" class="hidden">
+
+    <!-- NAVIGATION BAR -->
+
+    <nav class="navbar">
+
+        <div class="nav-logo">SmartAuth.</div>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <p class="welcome">🎉 Login Successful!</p>
+
+            <h1>
+                Arey Betey! <br>
+                Welcome to <span>SmartAuth!</span>
+            </h1>
+
+            <h2 id="welcomeName"></h2>
+
+            <p>
+                Successfully Home Page ki Vachav! 🥳
+                Your account has been verified successfully.
+                Welcome to your personal dashboard.
+            </p>
+
+            <button onclick="document.getElementById('about').scrollIntoView()">
+                Explore More
+            </button>
+
+        </div>
+
+        <div class="hero-image">
+            🎊
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+
+    <section class="section about" id="about">
+
+        <h2>About Us</h2>
+
+        <p class="section-description">
+            Welcome to SmartAuth. Our platform provides a simple
+            and user-friendly experience for account registration,
+            login and accessing your personal dashboard.
+        </p>
+
+    </section>
+
+
+    <!-- SERVICES SECTION -->
+
+    <section class="section" id="services">
+
+        <h2>Our Services</h2>
+
+        <p class="section-description">
+            Explore the features available on our platform.
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="icon">🔐</div>
+                <h3>Secure Login</h3>
+                <p>Login using your registered account details.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon">👤</div>
+                <h3>User Profile</h3>
+                <p>Access your personalized welcome dashboard.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon">⚡</div>
+                <h3>Easy Access</h3>
+                <p>Enjoy a simple and smooth user experience.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT SECTION -->
+
+    <section class="section contact" id="contact">
+
+        <h2>Contact Us</h2>
+
+        <p>
+            Have questions? We are happy to help!
+        </p>
+
+        <p>📧 Email: support@smartauth.com</p>
+        <p>📞 Phone: +91 9876543210</p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>© 2026 SmartAuth. All Rights Reserved.</p>
+        <p>Designed with ❤️ for a better experience.</p>
+    </footer>
+
+</div>
+
+
+<script>
+
+// PAGE NAVIGATION
+
+function showPage(pageId) {
+
+    document.getElementById("loginPage").classList.add("hidden");
+    document.getElementById("registerPage").classList.add("hidden");
+    document.getElementById("homePage").classList.add("hidden");
+
+    document.getElementById(pageId).classList.remove("hidden");
+
+    window.scrollTo(0, 0);
+}
+
+
+// REGISTRATION
+
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim().toLowerCase();
+    let phone = document.getElementById("phone").value;
+    let password = document.getElementById("password").value;
+    let confirm = document.getElementById("confirmPassword").value;
+
+    let message = document.getElementById("registerMessage");
+
+    if(password !== confirm) {
+
+        message.innerText = "Passwords do not match!";
+        message.className = "message error";
+        return;
+
+    }
+
+    if(localStorage.getItem("user_" + email)) {
+
+        message.innerText = "Email already registered!";
+        message.className = "message error";
+        return;
+
+    }
+
+    let user = {
+        name: name,
+        email: email,
+        phone: phone,
+        password: password
+    };
+
+    localStorage.setItem("user_" + email, JSON.stringify(user));
+
+    message.innerText = "Registration Successful!";
+    message.className = "message success";
+
+    document.getElementById("registerForm").reset();
+
+    setTimeout(function() {
+
+        showPage("loginPage");
+
+        document.getElementById("loginEmail").value = email;
+
+        document.getElementById("loginMessage").innerText =
+        "Registration successful! Please login.";
+
+        document.getElementById("loginMessage").className =
+        "message success";
+
+    }, 1000);
+
+});
+
+
+// LOGIN
+
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let email = document.getElementById("loginEmail").value.trim().toLowerCase();
+    let password = document.getElementById("loginPassword").value;
+
+    let message = document.getElementById("loginMessage");
+
+    let storedUser = localStorage.getItem("user_" + email);
+
+    if(storedUser === null) {
+
+        message.innerText = "Account not found! Please register.";
+        message.className = "message error";
+        return;
+
+    }
+
+    let user = JSON.parse(storedUser);
+
+    if(user.email === email && user.password === password) {
+
+        document.getElementById("welcomeName").innerText =
+        "Welcome, " + user.name + "!";
+
+        document.getElementById("loginForm").reset();
+
+        document.getElementById("loginMessage").innerText = "";
+
+        showPage("homePage");
+
+    }
+
+    else {
+
+        message.innerText = "Invalid Email or Password!";
+        message.className = "message error";
+
+    }
+
+});
+
+
+// LOGOUT
+
+function logout() {
+
+    showPage("loginPage");
+
+    document.getElementById("loginMessage").innerText =
+    "Successfully logged out!";
+
+    document.getElementById("loginMessage").className =
+    "message success";
+
+}
+
+</script>
+
+</body>
+</html>
