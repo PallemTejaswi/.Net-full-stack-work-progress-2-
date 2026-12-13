@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Course Information</title>
+
+    <style>
+        /* Universal Selector */
+        * {
+            font-family: Arial;
+        }
+
+        /* Element Selector */
+        p {
+            color: darkblue;
+        }
+
+        /* ID Selector */
+        #heading {
+            color: green;
+            text-align: center;
+        }
+
+        /* Class Selector */
+        .course {
+            background-color: lightyellow;
+            padding: 10px;
+        }
+
+        /* Grouping Selector */
+        h1, h2 {
+            color: brown;
+        }
+
+        /* Descendant Selector */
+        div p {
+            font-size: 17px;
+        }
+
+        /* Child Selector */
+        div > p {
+            font-weight: bold;
+        }
+
+        /* Adjacent Sibling Selector */
+        h2 + p {
+            color: red;
+        }
+
+        /* General Sibling Selector */
+        h2 ~ p {
+            letter-spacing: 1px;
+        }
+
+        /* Attribute Selector */
+        input[type="text"] {
+            background-color: lightyellow;
+            padding: 8px;
+        }
+
+        /* Pseudo-class Selectors */
+        button:hover {
+            background-color: green;
+            color: white;
+        }
+
+        input:focus {
+            background-color: lightblue;
+        }
+
+        li:first-child {
+            color: red;
+        }
+
+        li:last-child {
+            color: green;
+        }
+
+        li:nth-child(2) {
+            color: blue;
+        }
+
+        /* Pseudo-elements */
+        .description::first-letter {
+            font-size: 25px;
+            color: red;
+        }
+
+        .description::first-line {
+            font-weight: bold;
+        }
+
+        h2::before {
+            content: "★ ";
+        }
+
+        h2::after {
+            content: " ★";
+        }
+
+        a:hover {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 id="heading">Course Information</h1>
+
+    <h2>Web Development</h2>
+
+    <p class="description">
+        Web development is used to create websites using HTML, CSS and JavaScript.
+    </p>
+
+    <div class="course">
+        <p>HTML - Structure of a webpage</p>
+        <p>CSS - Design of a webpage</p>
+        <p>JavaScript - Adds functionality</p>
+    </div>
+
+    <h2>Course List</h2>
+
+    <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>Python</li>
+    </ul>
+
+    <h2>Student Details</h2>
+
+    <p>Name: Pallem Tejaswi</p>
+    <p>Department: Information Technology</p>
+    <p>College: Seshadri Rao Gudlavalleru Engineering College</p>
+
+    <h2>Registration Form</h2>
+
+    <form>
+        <p>Student Name:</p>
+        <input type="text" placeholder="Enter your name">
+
+        <p>Email:</p>
+        <input type="email" placeholder="Enter your email">
+
+        <p>Password:</p>
+        <input type="password" placeholder="Enter password">
+
+        <br><br>
+
+        <button type="submit">Register</button>
+        <button type="reset">Reset</button>
+    </form>
+
+    <h2>Useful Links</h2>
+
+    <a href="https://www.w3schools.com/">Learn HTML and CSS</a>
+
+</body>
+</html>
