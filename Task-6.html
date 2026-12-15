@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+
+    <style>
+        #container {
+            border: 2px solid black;
+            margin: 20px;
+            background-color: cyan;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <script>
+
+        let body = document.querySelector("body");
+
+        fetch("https://dummyjson.com/products")
+            .then((response) => response.json())
+            .then((data) => {
+
+                // console.log(data.products);
+
+                data.products.map((product) => {
+
+                    let container = document.createElement("div");
+                    let textContainer = document.createElement("div");
+
+                    let title = document.createElement("h1");
+                    let description = document.createElement("p");
+                    let discount = document.createElement("h3");
+                    let price = document.createElement("h3");
+                    let category = document.createElement("h3");
+                    let brand = document.createElement("h3");
+                    let thumbnail = document.createElement("h3");
+
+                    container.setAttribute("id", "container");
+
+                    body.appendChild(container);
+                    container.appendChild(textContainer);
+
+                    textContainer.appendChild(title);
+                    textContainer.appendChild(description);
+                    textContainer.appendChild(discount);
+                    textContainer.appendChild(price);
+                    textContainer.appendChild(category);
+                    textContainer.appendChild(brand);
+                    textContainer.appendChild(thumbnail);
+
+                    title.textContent = product.title;
+
+                    description.textContent =
+                        "Description: " + product.description;
+
+                    discount.textContent =
+                        "Discount Percentage: " + product.discountPercentage + "%";
+
+                    price.textContent =
+                        "Price: $" + product.price;
+
+                    category.textContent =
+                        "Category: " + product.category;
+
+                    brand.textContent =
+                        "Brand: " + product.brand;
+
+                    thumbnail.textContent =
+                        "Thumbnail: " + product.thumbnail;
+
+                });
+
+            })
+            .catch((err) => console.log(err));
+
+    </script>
+
+</body>
+</html>

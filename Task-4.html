@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Information Management</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f4f9;
+    color: #333;
+    padding: 20px;
+}
+
+header {
+    background: #243b64;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+main {
+    max-width: 900px;
+    margin: 25px auto;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px #ccc;
+}
+
+h2 {
+    color: #243b64;
+    margin-bottom: 18px;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 10px;
+}
+
+p, li {
+    line-height: 1.8;
+}
+
+input {
+    padding: 12px;
+    width: 70%;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+    margin: 10px 0;
+}
+
+input:focus {
+    outline: 2px solid #315c91;
+}
+
+button {
+    padding: 12px 20px;
+    background: #315c91;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #14294b;
+}
+
+.output {
+    background: #eef3fa;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 5px;
+    overflow-wrap: anywhere;
+}
+
+li:first-child {
+    color: green;
+}
+
+li:last-child {
+    color: red;
+}
+
+li:nth-child(2) {
+    background: #e8eef8;
+}
+
+footer {
+    background: #243b64;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Student Information Management</h1>
+    <p>JavaScript Fundamentals Practical Task</p>
+</header>
+
+<main>
+
+<section class="card">
+    <h2>1. Student Information</h2>
+    <p><b>Name:</b> Mamatha</p>
+    <p><b>Course:</b> B.Tech - CSE</p>
+    <p><b>Year:</b> Final Year</p>
+    <p><b>Skills:</b> HTML, CSS, JavaScript, Python</p>
+    <p><b>Goal:</b> Software Engineer</p>
+</section>
+
+<section class="card">
+    <h2>2. JavaScript Data Types</h2>
+    <div id="data-types"></div>
+</section>
+
+<section class="card">
+    <h2>3. Student List</h2>
+    <ul id="student-list"></ul>
+</section>
+
+<section class="card">
+    <h2>4. Array Methods Output</h2>
+    <div id="array-output"></div>
+</section>
+
+<section class="card">
+    <h2>5. Add New Student</h2>
+    <input type="text" id="studentName"
+           placeholder="Enter student name">
+    <button onclick="addStudent()">Add Student</button>
+</section>
+
+</main>
+
+<footer>
+    <h3>Thank You!</h3>
+    <p>Learn Today | Lead Tomorrow</p>
+</footer>
+
+
+<script>
+
+// ===================================
+// 1. JAVASCRIPT TOKENS
+// ===================================
+
+// Identifier: studentName
+// Keyword: let
+// Literal: "Mamatha"
+// Operator: =, +
+// Separators: ; , ( )
+// Comments: Single and Multi-line
+
+let studentName = "Mamatha";
+let studentAge = 21;
+
+console.log("===== JAVASCRIPT TOKENS =====");
+console.log(studentName);
+console.log(studentAge);
+console.log(10 + 20);
+
+
+// ===================================
+// 2. VARIABLES
+// ===================================
+
+// VAR: Redeclaration and reassignment
+
+var college = "ABC College";
+var college = "XYZ College";
+college = "ABC Engineering College";
+
+console.log("VAR:", college);
+
+// LET: Reassignment allowed
+
+let semester = 8;
+semester = 7;
+
+console.log("LET:", semester);
+
+// CONST: Reassignment not allowed
+
+const university = "JNTU";
+
+console.log("CONST:", university);
+
+
+// ===================================
+// 3. HOISTING
+// ===================================
+
+// VAR Hoisting
+
+console.log("VAR Hoisting:", courseName);
+var courseName = "JavaScript";
+
+// LET Hoisting
+
+try {
+    console.log(letExample);
+} catch(error) {
+    console.log("LET Hoisting:", error.name);
+}
+
+let letExample = "Learning JavaScript";
+
+// CONST Hoisting
+
+try {
+    console.log(constExample);
+} catch(error) {
+    console.log("CONST Hoisting:", error.name);
+}
+
+const constExample = "Student Management";
+
+
+// ===================================
+// 4. DATA TYPES
+// ===================================
+
+let numberValue = 100;
+let stringValue = "Mamatha";
+let booleanValue = true;
+let undefinedValue;
+let nullValue = null;
+let bigIntValue = 12345678901234567890n;
+let symbolValue = Symbol("Student ID");
+
+let objectValue = {
+    name: "Mamatha",
+    course: "B.Tech",
+    year: 4
+};
+
+console.log("===== DATA TYPES =====");
+
+console.log(typeof numberValue);
+console.log(typeof stringValue);
+console.log(typeof booleanValue);
+console.log(typeof undefinedValue);
+console.log(typeof nullValue);
+console.log(typeof bigIntValue);
+console.log(typeof symbolValue);
+console.log(typeof objectValue);
+
+// Display data types
+
+let types = [
+    ["Number", numberValue],
+    ["String", stringValue],
+    ["Boolean", booleanValue],
+    ["Undefined", "undefined"],
+    ["Null", "null"],
+    ["BigInt", bigIntValue],
+    ["Symbol", symbolValue.toString()],
+    ["Object", JSON.stringify(objectValue)]
+];
+
+let dataDiv = document.getElementById("data-types");
+
+types.forEach(function(item) {
+    dataDiv.innerHTML += `
+        <div class="output">
+        <b>${item[0]}:</b> ${item[1]}
+        </div>
+    `;
+});
+
+
+// ===================================
+// 5. ARRAY METHODS
+// ===================================
+
+let students = [
+    "Mamatha",
+    "Devi",
+    "Ravi",
+    "Sita",
+    "Kiran",
+    "Arjun",
+    "Priya",
+    "Rahul",
+    "Anu",
+    "Vamsi"
+];
+
+console.log("===== ARRAY METHODS =====");
+
+let arrayDiv = document.getElementById("array-output");
+
+function showResult(method, result) {
+    console.log(method, result);
+
+    arrayDiv.innerHTML += `
+        <div class="output">
+        <b>${method}:</b> ${result}
+        </div>
+    `;
+}
+
+showResult("Original Array", students.join(", "));
+
+
+// 1. push()
+
+students.push("Sneha");
+showResult("push()", students.join(", "));
+
+
+// 2. pop()
+
+students.pop();
+showResult("pop()", students.join(", "));
+
+
+// 3. shift()
+
+students.shift();
+showResult("shift()", students.join(", "));
+
+
+// 4. unshift()
+
+students.unshift("Mamatha");
+showResult("unshift()", students.join(", "));
+
+
+// 5. slice()
+
+let sliced = students.slice(1, 4);
+showResult("slice()", sliced.join(", "));
+
+
+// 6. splice()
+
+let removed = students.splice(2, 1);
+showResult("splice()", students.join(", "));
+showResult("Removed Elements", removed.join(", "));
+
+
+// 7. indexOf()
+
+showResult("indexOf()", students.indexOf("Ravi"));
+
+
+// 8. includes()
+
+showResult("includes()", students.includes("Devi"));
+
+
+// 9. join()
+
+showResult("join()", students.join(" | "));
+
+
+// 10. concat()
+
+let extraStudents = ["Suresh", "Lakshmi"];
+let combined = students.concat(extraStudents);
+showResult("concat()", combined.join(", "));
+
+
+// 11. reverse()
+
+let reversed = [...students].reverse();
+showResult("reverse()", reversed.join(", "));
+
+
+// 12. sort()
+
+let sorted = [...students].sort();
+showResult("sort()", sorted.join(", "));
+
+
+// 13. forEach()
+
+let eachNames = [];
+
+students.forEach(function(name) {
+    eachNames.push(name);
+});
+
+showResult("forEach()", eachNames.join(", "));
+
+
+// 14. map()
+
+let mapped = students.map(function(name) {
+    return name.toUpperCase();
+});
+
+showResult("map()", mapped.join(", "));
+
+
+// 15. filter()
+
+let filtered = students.filter(function(name) {
+    return name.length > 4;
+});
+
+showResult("filter()", filtered.join(", "));
+
+
+// 16. find()
+
+let found = students.find(function(name) {
+    return name.startsWith("P");
+});
+
+showResult("find()", found);
+
+
+// ===================================
+// 6. DISPLAY STUDENTS
+// ===================================
+
+function displayStudents() {
+
+    let list = document.getElementById("student-list");
+
+    list.innerHTML = "";
+
+    students.forEach(function(name) {
+        list.innerHTML += `<li>${name}</li>`;
+    });
+}
+
+displayStudents();
+
+
+// ===================================
+// 7. ADD NEW STUDENT
+// ===================================
+
+function addStudent() {
+
+    let input = document.getElementById("studentName");
+
+    let name = input.value.trim();
+
+    if(name === "") {
+        alert("Please enter student name!");
+        return;
+    }
+
+    students.push(name);
+
+    displayStudents();
+
+    showResult("New Student Added", name);
+
+    console.log("Updated Array:", students);
+
+    input.value = "";
+}
+
+</script>
+
+</body>
+</html>
