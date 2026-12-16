@@ -1,17 +1,15 @@
 header {
-    background-color: #138a72;
-    color: white;
-    padding: 20px;
-    text-align: center;
+  background: #138a72;
+  color: white;
+  padding: 15px 30px;
 }
 
-nav {
-    margin-top: 15px;
+header h2 {
+  margin: 0 0 15px;
 }
 
 nav a {
-    color: white;
-    text-decoration: none;
-    margin: 15px;
-    font-size: 18px;
+  color: white;
+  text-decoration: none;
+  margin-right: 25px;
 }

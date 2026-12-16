@@ -1,0 +1,23 @@
+<div class="details" *ngIf="student; else notFound">
+
+  <h2>Student Details</h2>
+
+  <img [src]="student.image" alt="Student">
+
+  <h3>{{ student.name }}</h3>
+
+  <p>Student ID: {{ student.id }}</p>
+
+  <p>Roll Number: {{ student.rollNumber }}</p>
+
+  <p>Department: {{ student.department }}</p>
+
+  <p>Email: {{ student.email }}</p>
+
+  <p>Year: {{ student.year }}</p>
+
+</div>
+
+<ng-template #notFound>
+  <h2>Student not found!</h2>
+</ng-template>

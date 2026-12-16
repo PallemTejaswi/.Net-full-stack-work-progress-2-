@@ -1,0 +1,14 @@
+.details {
+  text-align: center;
+  padding: 30px;
+}
+
+.details img {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+}
+
+.details h2 {
+  color: #138a72;
+}

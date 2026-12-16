@@ -1,0 +1,27 @@
+h2 {
+  text-align: center;
+  color: #138a72;
+}
+
+.filters {
+  text-align: center;
+  margin: 20px;
+}
+
+.filters a {
+  display: inline-block;
+  margin: 8px;
+  padding: 10px 18px;
+  background: #138a72;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.student-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+}
