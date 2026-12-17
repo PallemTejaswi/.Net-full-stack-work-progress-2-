@@ -1,0 +1,93 @@
+
+<div class="container mt-4">
+
+  <!-- Welcome Message -->
+  <div class="mb-4">
+    <h2>Employee Dashboard</h2>
+    <p class="text-muted">
+      Welcome, {{ employee.name }}!
+    </p>
+  </div>
+
+  <!-- Employee Profile -->
+  <div class="card shadow-sm mb-4">
+
+    <div class="card-header bg-primary text-white">
+      <h5 class="mb-0">Employee Profile</h5>
+    </div>
+
+    <div class="card-body">
+
+      <div class="row">
+
+        <div class="col-md-6">
+          <p><strong>Employee ID:</strong> {{ employee.id }}</p>
+          <p><strong>Name:</strong> {{ employee.name }}</p>
+          <p><strong>Email:</strong> {{ employee.email }}</p>
+        </div>
+
+        <div class="col-md-6">
+          <p><strong>Department:</strong> {{ employee.department }}</p>
+          <p><strong>Designation:</strong> {{ employee.designation }}</p>
+          <p><strong>Joining Date:</strong> {{ employee.joiningDate }}</p>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Assigned Tasks -->
+  <div class="card shadow-sm">
+
+    <div class="card-header bg-dark text-white">
+      <h5 class="mb-0">My Assigned Tasks</h5>
+    </div>
+
+    <div class="card-body">
+
+      <div *ngFor="let task of tasks" class="task-card mb-3">
+
+        <h5>{{ task.title }}</h5>
+
+        <p class="text-muted">
+          {{ task.description }}
+        </p>
+
+        <strong>Status: </strong>
+
+        <span [ngSwitch]="task.status">
+
+          <span *ngSwitchCase="'Pending'"
+                class="badge bg-warning text-dark">
+            Pending
+          </span>
+
+          <span *ngSwitchCase="'In Progress'"
+                class="badge bg-primary">
+            In Progress
+          </span>
+
+          <span *ngSwitchCase="'Completed'"
+                class="badge bg-success">
+            Completed
+          </span>
+
+          <span *ngSwitchDefault
+                class="badge bg-secondary">
+            Unknown
+          </span>
+
+        </span>
+
+      </div>
+
+      <div *ngIf="tasks.length === 0"
+           class="alert alert-info">
+        No tasks assigned yet.
+      </div>
+
+    </div>
+  </div>
+
+</div>

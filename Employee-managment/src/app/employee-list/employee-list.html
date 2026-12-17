@@ -1,0 +1,95 @@
+
+<div class="container mt-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+      <h2>Employee Management</h2>
+      <p class="text-muted">Manage all employees</p>
+    </div>
+
+    <button class="btn btn-primary"
+            (click)="addEmployee()">
+      + Add Employee
+    </button>
+
+  </div>
+
+  <!-- Total Employees -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <h5>Total Employees: {{ employees.length }}</h5>
+    </div>
+  </div>
+
+  <!-- Employee Table -->
+  <div class="card shadow-sm">
+
+    <div class="card-header bg-dark text-white">
+      <h5 class="mb-0">Employee List</h5>
+    </div>
+
+    <div class="card-body">
+
+      <div *ngIf="employees.length > 0; else noEmployees">
+
+        <div class="table-responsive">
+
+          <table class="table table-bordered table-hover text-center">
+
+            <thead class="table-primary">
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Department</th>
+                <th>Designation</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr *ngFor="let employee of employees">
+
+                <td>{{ employee.id }}</td>
+                <td>{{ employee.name }}</td>
+                <td>{{ employee.email }}</td>
+                <td>{{ employee.department }}</td>
+                <td>{{ employee.designation }}</td>
+
+                <td>
+                  <button
+                    class="btn btn-warning btn-sm me-2"
+                    (click)="editEmployee(employee)">
+                    Edit
+                  </button>
+
+                  <button
+                    class="btn btn-danger btn-sm"
+                    (click)="deleteEmployee(employee.id)">
+                    Delete
+                  </button>
+                </td>
+
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+      <ng-template #noEmployees>
+        <p class="text-center text-danger">
+          No employees found!
+        </p>
+      </ng-template>
+
+    </div>
+
+  </div>
+
+</div>
