@@ -1,0 +1,29 @@
+
+.footer {
+  background-color: #212529;
+  padding-top: 20px;
+}
+
+.footer h4 {
+  letter-spacing: 1px;
+}
+
+.footer p {
+  color: #cccccc;
+  line-height: 1.7;
+}
+
+.footer-link {
+  color: #cccccc;
+  text-decoration: none;
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+.footer-link:hover {
+  color: #ffc107;
+}
+
+.footer hr {
+  margin-top: 20px;
+}

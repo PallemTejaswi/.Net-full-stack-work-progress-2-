@@ -1,0 +1,225 @@
+
+<div class="container-fluid py-4" id="movies">
+
+  <!-- Heading -->
+  <h1 class="text-center fw-bold mb-4">
+    Explore Movies
+  </h1>
+
+  <!-- Search -->
+  <div class="container mb-4">
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <input
+          type="text"
+          class="form-control form-control-lg"
+          placeholder="Search movies by name, language or genre..."
+          [(ngModel)]="searchTerm">
+      </div>
+    </div>
+  </div>
+
+  <!-- Show Timings -->
+  <div class="container mb-4">
+    <div class="d-flex justify-content-center flex-wrap gap-3">
+      <button
+        class="btn btn-outline-primary"
+        *ngFor="let timing of showTimings">
+        {{ timing }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Filters and Sorting -->
+  <div class="container mb-4">
+    <div class="row g-3">
+
+      <div class="col-md-4">
+        <label class="form-label fw-bold">Select Language</label>
+        <select class="form-select" [(ngModel)]="selectedLanguage">
+          <option *ngFor="let language of languages" [value]="language">
+            {{ language }}
+          </option>
+        </select>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label fw-bold">Select Status</label>
+        <select class="form-select" [(ngModel)]="selectedStatus">
+          <option *ngFor="let status of statuses" [value]="status">
+            {{ status }}
+          </option>
+        </select>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label fw-bold">Sort Movies</label>
+        <select class="form-select" [(ngModel)]="sortOption">
+          <option value="default">Default</option>
+          <option value="ratingHigh">Highest Rating</option>
+          <option value="ratingLow">Lowest Rating</option>
+          <option value="priceLow">Price: Low to High</option>
+          <option value="priceHigh">Price: High to Low</option>
+        </select>
+      </div>
+
+    </div>
+
+    <!-- Reset Filters -->
+    <div class="text-center mt-4">
+      <button
+        class="btn btn-danger px-4"
+        (click)="resetFilters()">
+        Reset Filters
+      </button>
+    </div>
+  </div>
+
+  <!-- Movie Count -->
+  <div class="container mb-3">
+    <div class="d-flex justify-content-between align-items-center">
+      <h5 class="fw-bold text-primary mb-0">
+        Movies Found:
+        <span class="badge bg-primary">
+          {{ sortedMovies.length }}
+        </span>
+      </h5>
+
+      <span class="text-muted small">
+        Showing {{ sortedMovies.length }} of {{ movies.length }} movies
+      </span>
+    </div>
+  </div>
+
+  <!-- Movie Cards -->
+  <div class="container">
+    <div class="row g-4">
+
+      <div
+        class="col-lg-3 col-md-4 col-sm-6"
+        *ngFor="let movie of sortedMovies">
+
+        <app-movie-card
+          [movie]="movie"
+          (bookingConfirmed)="addBooking($event)">
+        </app-movie-card>
+
+      </div>
+
+    </div>
+
+    <!-- No Movies Found -->
+    <div
+      *ngIf="sortedMovies.length === 0"
+      class="alert alert-warning text-center mt-4">
+
+      <h5>No Movies Found!</h5>
+
+      <p class="mb-0">
+        Please try another movie name or change your filters.
+      </p>
+
+    </div>
+  </div>
+
+  <!-- My Bookings -->
+  <div class="container mt-5" id="my-bookings">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+      <h2 class="fw-bold text-primary mb-0">
+        My Bookings
+      </h2>
+
+      <button
+        class="btn btn-danger"
+        *ngIf="bookings.length > 0"
+        (click)="clearBookings()">
+
+        Clear Bookings
+
+      </button>
+
+    </div>
+
+    <!-- Booking Count -->
+    <p class="text-center text-muted">
+      Total Bookings: {{ bookings.length }}
+    </p>
+
+    <!-- Booking Table -->
+    <div
+      class="table-responsive"
+      *ngIf="bookings.length > 0">
+
+      <table class="table table-bordered table-striped text-center align-middle">
+
+        <thead class="table-dark">
+          <tr>
+            <th>S.No</th>
+            <th>Movie Name</th>
+            <th>Tickets</th>
+            <th>Total Amount</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let booking of bookings; let i = index">
+
+            <td>{{ i + 1 }}</td>
+
+            <td class="fw-bold">
+              {{ booking.movieName }}
+            </td>
+
+            <td>
+              {{ booking.ticketCount }}
+            </td>
+
+            <td class="text-success fw-bold">
+              {{ booking.totalPrice | currency:'INR':'symbol':'1.0-2' }}
+            </td>
+
+            <td>
+              <span class="badge bg-success">
+                Confirmed
+              </span>
+            </td>
+
+            <td>
+              <button
+                class="btn btn-danger btn-sm"
+                (click)="cancelBooking(i)">
+
+                Cancel Booking
+
+              </button>
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <!-- No Bookings -->
+    <div
+      *ngIf="bookings.length === 0"
+      class="alert alert-info text-center">
+
+      <h5>No Bookings Yet!</h5>
+
+      <p class="mb-0">
+        Book your favourite movie tickets to see them here.
+      </p>
+
+    </div>
+
+  </div>
+
+</div>

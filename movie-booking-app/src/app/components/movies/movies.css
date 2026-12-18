@@ -1,0 +1,21 @@
+
+#movies {
+  background-color: #f8f9fa;
+  min-height: 100vh;
+  scroll-margin-top: 75px;
+}
+
+#movies h1 {
+  color: #212529;
+  letter-spacing: 1px;
+}
+
+.form-select {
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.form-select:focus {
+  border-color: #ffc107;
+  box-shadow: 0 0 5px rgba(255, 193, 7, 0.4);
+}
