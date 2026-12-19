@@ -1,0 +1,94 @@
+
+.hero-section {
+  background: linear-gradient(135deg, #111827, #312e81);
+  color: white;
+  padding: 90px 0;
+}
+
+.hero-label {
+  color: #a5b4fc;
+  letter-spacing: 2px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.hero-title {
+  font-size: 48px;
+  font-weight: 800;
+  margin-top: 20px;
+  line-height: 1.2;
+}
+
+.hero-title span {
+  display: block;
+  color: #a5b4fc;
+}
+
+.hero-description {
+  color: #d1d5db;
+  font-size: 17px;
+  line-height: 1.8;
+  margin: 22px 0;
+}
+
+.explore-btn {
+  background: #6366f1;
+  color: white;
+  padding: 12px 28px;
+  font-weight: bold;
+  border-radius: 8px;
+}
+
+.explore-btn:hover {
+  background: #4f46e5;
+  color: white;
+}
+
+.hero-image-box {
+  padding: 55px 20px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 20px;
+}
+
+.tv-icon {
+  font-size: 85px;
+  margin-bottom: 15px;
+}
+
+.features-section {
+  padding-top: 55px;
+  padding-bottom: 30px;
+}
+
+.feature-card {
+  height: 100%;
+  text-align: center;
+  padding: 30px 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+}
+
+.feature-icon {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.feature-card p {
+  color: #6b7280;
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 55px 0;
+  }
+
+  .hero-title {
+    font-size: 35px;
+  }
+
+  .hero-image-box {
+    margin-top: 35px;
+  }
+}

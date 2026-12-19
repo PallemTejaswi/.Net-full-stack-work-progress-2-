@@ -1,0 +1,179 @@
+
+<div class="home-page">
+
+  <!-- Hero Banner -->
+  <section class="hero-section">
+    <div class="container hero-content">
+
+      <div class="hero-text">
+        <span class="hero-tag">WELCOME TO TV SERIES EXPLORER</span>
+
+        <h1>
+          Your Next
+          <span>Favourite Series</span>
+          Starts Here.
+        </h1>
+
+        <p>
+          Discover exciting TV shows, explore popular series,
+          check ratings and find your next binge-worthy story.
+        </p>
+
+        <div class="hero-buttons">
+          <a routerLink="/shows" class="btn primary-btn">
+            Explore Shows
+          </a>
+
+          <a href="#popular" class="btn secondary-btn">
+            Discover Popular
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-screen">
+          <div class="screen-icon">🎬</div>
+          <h2>Unlimited Entertainment</h2>
+          <p>One place. Thousands of stories.</p>
+          <div class="screen-decoration">STREAM • DISCOVER • ENJOY</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- Quick Features -->
+  <section class="features-section">
+    <div class="container">
+      <div class="row g-3">
+
+        <div class="col-md-4">
+          <div class="feature-box">
+            <span>🔎</span>
+            <div>
+              <h5>Discover Shows</h5>
+              <p>Find series from different genres.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="feature-box">
+            <span>⭐</span>
+            <div>
+              <h5>Explore Ratings</h5>
+              <p>Check ratings before you watch.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="feature-box">
+            <span>📺</span>
+            <div>
+              <h5>Episode Details</h5>
+              <p>Explore seasons and episodes.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Popular Shows -->
+  <section class="shows-section" id="popular">
+    <div class="container">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-tag">HANDPICKED FOR YOU</span>
+          <h2>Popular TV Shows</h2>
+          <p>Explore highly rated television series.</p>
+        </div>
+
+        <a routerLink="/shows" class="view-all">
+          View All Shows →
+        </a>
+      </div>
+
+      <div *ngIf="loading" class="loading-box">
+        <div class="spinner-border"></div>
+        <p>Loading amazing shows...</p>
+      </div>
+
+      <div *ngIf="!loading && errorMessage" class="error-box">
+        <p>{{ errorMessage }}</p>
+        <button class="btn primary-btn" (click)="loadShows()">
+          Try Again
+        </button>
+      </div>
+
+      <div
+        class="row g-4"
+        *ngIf="!loading && !errorMessage && featuredShows.length > 0">
+
+        <div
+          class="col-xl-3 col-lg-3 col-md-4 col-6"
+          *ngFor="let show of featuredShows">
+
+          <app-show-card [show]="show"></app-show-card>
+
+        </div>
+      </div>
+
+      <div
+        *ngIf="!loading && !errorMessage && featuredShows.length === 0"
+        class="empty-box">
+        No shows available at the moment.
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- Trending Shows -->
+  <section
+    class="trending-section"
+    *ngIf="!loading && trendingShows.length > 0">
+
+    <div class="container">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-tag">MORE TO EXPLORE</span>
+          <h2>Trending Series</h2>
+          <p>More popular shows selected from TVmaze.</p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+
+        <div
+          class="col-xl-3 col-lg-3 col-md-4 col-6"
+          *ngFor="let show of trendingShows">
+
+          <app-show-card [show]="show"></app-show-card>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- Bottom CTA -->
+  <section class="bottom-cta">
+    <div class="container text-center">
+      <h2>Ready to Find Your Next Favourite?</h2>
+      <p>Explore our complete collection of TV shows.</p>
+      <a routerLink="/shows" class="btn primary-btn">
+        Browse All Shows →
+      </a>
+    </div>
+  </section>
+
+</div>

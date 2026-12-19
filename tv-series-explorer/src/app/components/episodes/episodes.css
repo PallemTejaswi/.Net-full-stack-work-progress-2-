@@ -1,0 +1,191 @@
+
+.episodes-page {
+  min-height: 100vh;
+  background: #090d1b;
+  color: #ffffff;
+  padding-bottom: 50px;
+}
+
+.back-link {
+  display: inline-block;
+  color: #a5b4fc;
+  text-decoration: none;
+  font-weight: 600;
+  margin-bottom: 30px;
+}
+
+.back-link:hover {
+  color: #ffffff;
+}
+
+.episodes-heading {
+  margin-bottom: 35px;
+}
+
+.section-label {
+  color: #818cf8;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.episodes-heading h1 {
+  font-size: 38px;
+  font-weight: 800;
+  margin-top: 10px;
+  color: #ffffff;
+}
+
+.episodes-heading p {
+  color: #94a3b8;
+}
+
+.episode-count {
+  display: inline-block;
+  background: #202a43;
+  color: #a5b4fc;
+  padding: 10px 18px;
+  border-radius: 8px;
+  margin-bottom: 25px;
+  font-weight: 600;
+}
+
+.season-section {
+  margin-bottom: 45px;
+}
+
+.season-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #293452;
+  padding-bottom: 15px;
+  margin-bottom: 22px;
+}
+
+.season-heading h2 {
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.season-heading span {
+  color: #a5b4fc;
+  font-size: 14px;
+}
+
+.episode-card {
+  height: 100%;
+  background: #151b30;
+  border: 1px solid #293452;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.3s, border-color 0.3s;
+}
+
+.episode-card:hover {
+  transform: translateY(-5px);
+  border-color: #6366f1;
+}
+
+.episode-image-container {
+  height: 220px;
+  position: relative;
+  background: #202a43;
+}
+
+.episode-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.episode-placeholder {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #94a3b8;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.episode-number {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  background: #6366f1;
+  color: #ffffff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.episode-content {
+  padding: 20px;
+}
+
+.episode-content h3 {
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #ffffff;
+}
+
+.episode-summary {
+  color: #aab5c9;
+  font-size: 14px;
+  line-height: 1.7;
+  min-height: 48px;
+}
+
+.episode-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-top: 1px solid #293452;
+  padding-top: 15px;
+  margin-top: 15px;
+  color: #cbd5e1;
+  font-size: 12px;
+}
+
+.episode-info span {
+  display: block;
+}
+
+.episode-info strong {
+  color: #818cf8;
+}
+
+.loading-container,
+.error-container,
+.empty-container {
+  padding: 80px 20px;
+  color: #cbd5e1;
+}
+
+.retry-btn {
+  background: #6366f1;
+  color: #ffffff;
+  padding: 10px 25px;
+}
+
+.retry-btn:hover {
+  background: #4f46e5;
+  color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .episodes-heading h1 {
+    font-size: 28px;
+  }
+
+  .season-heading h2 {
+    font-size: 21px;
+  }
+
+  .episode-image-container {
+    height: 190px;
+  }
+}

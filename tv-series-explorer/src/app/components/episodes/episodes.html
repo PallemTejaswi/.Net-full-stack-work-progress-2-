@@ -1,0 +1,122 @@
+
+<div class="episodes-page">
+
+  <div class="container py-4">
+
+    <a [routerLink]="['/shows', showId]" class="back-link">
+      ← Back to Show Details
+    </a>
+
+    <div class="episodes-heading">
+      <span class="section-label">EPISODE GUIDE</span>
+      <h1>{{ showName }}</h1>
+      <p>Explore all seasons and episodes</p>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="loading-container text-center">
+      <div class="spinner-border text-info"></div>
+      <p class="mt-3">Loading episodes...</p>
+    </div>
+
+    <!-- Error -->
+    <div *ngIf="!loading && errorMessage" class="error-container text-center">
+      <h3>Unable to Load Episodes</h3>
+      <p>{{ errorMessage }}</p>
+
+      <button class="btn retry-btn" (click)="retryLoadEpisodes()">
+        Try Again
+      </button>
+    </div>
+
+    <!-- No Episodes -->
+    <div
+      *ngIf="!loading && !errorMessage && episodes.length === 0"
+      class="empty-container text-center">
+
+      <h3>No Episodes Found</h3>
+      <p>There are no episodes available for this show.</p>
+
+    </div>
+
+    <!-- Season List -->
+    <div *ngIf="!loading && !errorMessage && episodes.length > 0">
+
+      <div class="episode-count">
+        Total Episodes: {{ episodes.length }}
+      </div>
+
+      <div
+        *ngFor="let group of seasonGroups"
+        class="season-section">
+
+        <div class="season-heading">
+          <h2>Season {{ group.season }}</h2>
+          <span>{{ group.episodes.length }} Episodes</span>
+        </div>
+
+        <div class="row g-4">
+
+          <div
+            class="col-lg-6"
+            *ngFor="let episode of group.episodes">
+
+            <div class="episode-card">
+
+              <div class="episode-image-container">
+
+                <img
+                  *ngIf="episode.image"
+                  [src]="episode.image.original || episode.image.medium"
+                  [alt]="episode.name"
+                  class="episode-image">
+
+                <div
+                  *ngIf="!episode.image"
+                  class="episode-placeholder">
+                  <span>NO IMAGE</span>
+                </div>
+
+                <span class="episode-number">
+                  S{{ episode.season }} E{{ episode.number ?? '?' }}
+                </span>
+
+              </div>
+
+              <div class="episode-content">
+
+                <h3>{{ episode.name }}</h3>
+
+                <p class="episode-summary">
+                  {{ episode.summary || 'No episode description available.' | shortDescription:180 }}
+                </p>
+
+                <div class="episode-info">
+
+                  <span>
+                    <strong>Air Date:</strong>
+                    {{ episode.airdate || 'Not Available' }}
+                  </span>
+
+                  <span>
+                    <strong>Runtime:</strong>
+                    {{ episode.runtime | runtimeFormat }}
+                  </span>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

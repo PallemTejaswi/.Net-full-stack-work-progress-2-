@@ -1,0 +1,163 @@
+
+.show-card {
+  height: 100%;
+  background: #1a1a28;
+  border: 1px solid #303044;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.show-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 35px #0007;
+  border-color: #7770ed;
+}
+
+.poster-link {
+  display: block;
+  text-decoration: none;
+}
+
+.poster-wrapper {
+  height: 300px;
+  position: relative;
+  overflow: hidden;
+  background: #29293b;
+}
+
+.show-poster {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.show-card:hover .show-poster {
+  transform: scale(1.07);
+}
+
+.poster-placeholder {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 65px;
+}
+
+.rating-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 6px 10px;
+  background: #11111ddd;
+  color: #ffdf65;
+  border: 1px solid #ffffff30;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.poster-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #090914a8;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.poster-overlay span {
+  color: white;
+  background: #6862ee;
+  padding: 10px 17px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.show-card:hover .poster-overlay {
+  opacity: 1;
+}
+
+.show-info {
+  padding: 15px;
+}
+
+.show-name {
+  display: block;
+  color: white;
+  font-size: 17px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.show-name:hover {
+  color: #aaa5ff;
+}
+
+.show-genre {
+  color: #aaaaba;
+  font-size: 12px;
+  margin: 8px 0 12px;
+  min-height: 18px;
+}
+
+.show-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: #c5c5d2;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.show-status {
+  display: inline-block;
+  background: #292844;
+  color: #b6b1ff;
+  padding: 5px 9px;
+  border-radius: 5px;
+  font-size: 11px;
+  margin-bottom: 13px;
+}
+
+.details-link {
+  display: block;
+  text-align: center;
+  background: #625de5;
+  color: white;
+  padding: 9px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.details-link:hover {
+  background: #4f49c8;
+  color: white;
+}
+
+@media (max-width: 576px) {
+  .poster-wrapper {
+    height: 220px;
+  }
+
+  .show-info {
+    padding: 11px;
+  }
+
+  .show-name {
+    font-size: 14px;
+  }
+
+  .show-meta {
+    flex-wrap: wrap;
+  }
+}

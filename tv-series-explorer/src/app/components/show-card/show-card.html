@@ -1,0 +1,58 @@
+
+<div class="show-card">
+
+  <a [routerLink]="['/shows', show.id]" class="poster-link">
+
+    <div class="poster-wrapper">
+
+      <img
+        *ngIf="show.image?.original || show.image?.medium"
+        [src]="show.image?.original || show.image?.medium"
+        [alt]="show.name"
+        class="show-poster"
+        loading="lazy">
+
+      <div
+        *ngIf="!show.image?.original && !show.image?.medium"
+        class="poster-placeholder">
+        🎬
+      </div>
+
+      <div class="rating-badge">
+        ⭐ {{ show.rating?.average ?? 'N/A' }}
+      </div>
+
+      <div class="poster-overlay">
+        <span>View Details →</span>
+      </div>
+
+    </div>
+
+  </a>
+
+  <div class="show-info">
+
+    <a [routerLink]="['/shows', show.id]" class="show-name">
+      {{ show.name }}
+    </a>
+
+    <p class="show-genre">
+      {{ show.genres?.length ? show.genres.join(' • ') : 'Genre not available' }}
+    </p>
+
+    <div class="show-meta">
+      <span>{{ show.language || 'Unknown' }}</span>
+      <span>{{ show.premiered ? (show.premiered | date:'yyyy') : 'Year N/A' }}</span>
+    </div>
+
+    <div class="show-status">
+      {{ show.status || 'Status unavailable' }}
+    </div>
+
+    <a [routerLink]="['/shows', show.id]" class="details-link">
+      Explore Series
+    </a>
+
+  </div>
+
+</div>

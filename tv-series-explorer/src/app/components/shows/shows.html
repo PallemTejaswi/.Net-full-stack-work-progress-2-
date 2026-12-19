@@ -1,0 +1,192 @@
+
+<div class="shows-page">
+
+  <!-- Page Heading -->
+  <section class="shows-hero">
+    <div class="container">
+      <span class="page-label">YOUR ENTERTAINMENT DESTINATION</span>
+      <h1>Explore <span>TV Shows</span></h1>
+      <p>Discover amazing stories, unforgettable characters and your next favourite series.</p>
+    </div>
+  </section>
+
+  <div class="container shows-container">
+
+    <!-- Search and Filters -->
+    <section class="filter-panel">
+
+      <h3>Find Your Next Show</h3>
+
+      <div class="search-row">
+
+        <input
+          type="text"
+          class="form-control search-input"
+          placeholder="Search TV shows by name..."
+          [(ngModel)]="searchText"
+          (keyup.enter)="searchShows()">
+
+        <button
+          class="btn search-btn"
+          (click)="searchShows()">
+          Search
+        </button>
+
+        <button
+          class="btn reset-btn"
+          (click)="resetFilters()">
+          Reset
+        </button>
+
+      </div>
+
+      <div class="row g-3 mt-2">
+
+        <div class="col-lg-3 col-md-6">
+          <label>Language</label>
+          <select
+            class="form-select"
+            [(ngModel)]="selectedLanguage"
+            (change)="applyFilters()">
+
+            <option value="All">All Languages</option>
+
+            <option *ngFor="let language of languages" [value]="language">
+              {{ language }}
+            </option>
+
+          </select>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <label>Genre</label>
+          <select
+            class="form-select"
+            [(ngModel)]="selectedGenre"
+            (change)="applyFilters()">
+
+            <option value="All">All Genres</option>
+
+            <option *ngFor="let genre of genres" [value]="genre">
+              {{ genre }}
+            </option>
+
+          </select>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <label>Rating</label>
+          <select
+            class="form-select"
+            [(ngModel)]="selectedRating"
+            (change)="applyFilters()">
+
+            <option value="All">All Ratings</option>
+            <option value="8+">8 and above</option>
+            <option value="6+">6 and above</option>
+            <option value="Below 6">Below 6</option>
+            <option value="Not Rated">Not Rated</option>
+
+          </select>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <label>Status</label>
+          <select
+            class="form-select"
+            [(ngModel)]="selectedStatus"
+            (change)="applyFilters()">
+
+            <option value="All">All Status</option>
+
+            <option *ngFor="let status of statuses" [value]="status">
+              {{ status }}
+            </option>
+
+          </select>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- Results Heading -->
+    <div class="results-heading">
+
+      <div>
+        <span class="results-label">THE COLLECTION</span>
+        <h2>Discover Shows</h2>
+      </div>
+
+      <span class="results-count">
+        {{ filteredShows.length }} Shows Found
+      </span>
+
+    </div>
+
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="loading-section">
+
+      <div class="spinner-border"></div>
+
+      <h5>Finding amazing TV shows...</h5>
+
+      <p>Please wait while we load the collection.</p>
+
+    </div>
+
+
+    <!-- Error -->
+    <div *ngIf="!loading && errorMessage" class="error-section">
+
+      <div class="error-icon">!</div>
+
+      <h4>Something went wrong</h4>
+
+      <p>{{ errorMessage }}</p>
+
+      <button class="btn search-btn" (click)="loadShows()">
+        Try Again
+      </button>
+
+    </div>
+
+
+    <!-- TV Show Cards -->
+    <div
+      class="row g-4 show-grid"
+      *ngIf="!loading && !errorMessage && filteredShows.length > 0">
+
+      <div
+        class="col-xl-3 col-lg-4 col-md-6"
+        *ngFor="let show of filteredShows">
+
+        <app-show-card [show]="show"></app-show-card>
+
+      </div>
+
+    </div>
+
+
+    <!-- No Results -->
+    <div
+      *ngIf="!loading && !errorMessage && filteredShows.length === 0"
+      class="empty-section">
+
+      <div class="empty-icon">🎬</div>
+
+      <h3>No Shows Found</h3>
+
+      <p>Try another search or change your filters.</p>
+
+      <button class="btn search-btn" (click)="resetFilters()">
+        Show All Series
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

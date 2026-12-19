@@ -1,0 +1,115 @@
+
+<div class="details-page">
+
+  <div class="container py-4">
+
+    <a routerLink="/shows" class="back-link">
+      <i class="bi bi-arrow-left"></i> Back to Shows
+    </a>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="loading-container text-center">
+      <div class="spinner-border text-info"></div>
+      <p class="mt-3">Loading show details...</p>
+    </div>
+
+    <!-- Error -->
+    <div *ngIf="!loading && errorMessage" class="error-container text-center">
+      <h3>Something went wrong!</h3>
+      <p>{{ errorMessage }}</p>
+
+      <button class="btn retry-btn" (click)="retryLoadShow()">
+        Try Again
+      </button>
+    </div>
+
+    <!-- Show Details -->
+    <div *ngIf="!loading && show" class="row show-details-card">
+
+      <div class="col-lg-4 text-center">
+        <img
+          *ngIf="show.image"
+          [src]="show.image.original || show.image.medium"
+          [alt]="show.name"
+          class="show-poster">
+
+        <div *ngIf="!show.image" class="no-poster">
+          No Poster Available
+        </div>
+      </div>
+
+      <div class="col-lg-8 show-information">
+
+        <h1>{{ show.name }}</h1>
+
+        <div class="rating-box">
+          <span class="rating-number">
+            ★ {{ show.rating?.average ?? 'N/A' }}
+          </span>
+          <span>
+            {{ show.rating?.average | ratingStatus }}
+          </span>
+        </div>
+
+        <p class="genre-text">
+          {{ show.genres | genreFormat }}
+        </p>
+
+        <h4>About this show</h4>
+
+        <p class="show-summary">
+          {{ show.summary || 'No description available.' | shortDescription:500 }}
+        </p>
+
+        <div class="details-grid">
+
+          <div>
+            <span>Language</span>
+            <strong>{{ show.language || 'Not Available' }}</strong>
+          </div>
+
+          <div>
+            <span>Status</span>
+            <strong>{{ show.status | showStatus }}</strong>
+          </div>
+
+          <div>
+            <span>Runtime</span>
+            <strong>{{ show.runtime | runtimeFormat }}</strong>
+          </div>
+
+          <div>
+            <span>Premiered</span>
+            <strong>{{ show.premiered || 'Not Available' }}</strong>
+          </div>
+
+        </div>
+
+        <div class="action-buttons">
+
+          <a
+            [routerLink]="['/shows', show.id, 'episodes']"
+            class="btn episodes-btn">
+            View Episodes
+          </a>
+
+          <a routerLink="/shows" class="btn back-btn">
+            All Shows
+          </a>
+
+          <a
+            *ngIf="show.officialSite"
+            [href]="show.officialSite"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn official-btn">
+            Official Website
+          </a>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
