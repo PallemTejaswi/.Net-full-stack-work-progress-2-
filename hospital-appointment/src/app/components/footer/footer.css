@@ -1,0 +1,14 @@
+
+footer {
+  width: 100%;
+}
+
+footer h4 {
+  font-weight: bold;
+  color: #ffffff;
+}
+
+footer p {
+  font-size: 14px;
+  margin-bottom: 8px;
+}

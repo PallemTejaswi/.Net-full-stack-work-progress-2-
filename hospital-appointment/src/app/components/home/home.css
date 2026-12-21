@@ -1,0 +1,25 @@
+
+h1 {
+  font-size: 38px;
+}
+
+p {
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+img {
+  width: 100%;
+  max-height: 380px;
+  object-fit: cover;
+}
+
+.card {
+  height: 100%;
+  border: none;
+  border-radius: 12px;
+}
+
+button {
+  border-radius: 8px;
+}
