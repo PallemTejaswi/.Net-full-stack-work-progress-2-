@@ -1,0 +1,109 @@
+
+<div class="container py-5">
+
+  <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+    <div>
+      <h2 class="fw-bold text-primary">Job Applications</h2>
+      <p class="text-muted">Manage all submitted applications</p>
+    </div>
+
+    <a routerLink="/apply" class="btn btn-primary">
+      + New Application
+    </a>
+  </div>
+
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+      <div class="row g-3">
+
+        <div class="col-md-7">
+          <label class="form-label">Search Applications</label>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Search by name or email"
+            [formControl]="searchControl">
+        </div>
+
+        <div class="col-md-5">
+          <label class="form-label">Filter by Job Role</label>
+          <select class="form-select" [formControl]="jobRoleControl">
+            <option value="">All Job Roles</option>
+            <option *ngFor="let role of jobRoles" [value]="role">
+              {{ role }}
+            </option>
+          </select>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="alert alert-info" *ngIf="applications.length === 0">
+    No applications submitted yet.
+  </div>
+
+  <div class="alert alert-warning"
+       *ngIf="applications.length > 0 && filteredApplications.length === 0">
+    No matching applications found.
+  </div>
+
+  <div class="row g-4" *ngIf="filteredApplications.length > 0">
+
+    <div class="col-lg-6" *ngFor="let application of filteredApplications">
+
+      <div class="card application-card h-100 shadow-sm border-0">
+        <div class="card-body">
+
+          <h5 class="fw-bold">
+            {{ application.personalInformation.fullName }}
+          </h5>
+
+          <p class="text-muted">
+            {{ application.personalInformation.email }}
+          </p>
+
+          <p>
+            <strong>Job Role:</strong>
+            {{ application.professionalInformation.jobRole }}
+          </p>
+
+          <p>
+            <strong>Qualification:</strong>
+            {{ application.educationalInformation.qualification }}
+          </p>
+
+          <p>
+            <strong>Experience:</strong>
+            {{ application.professionalInformation.experienceType }}
+          </p>
+
+          <p>
+            <strong>Expected Salary:</strong>
+            {{ application.professionalInformation.expectedSalary | currency:'INR':'symbol':'1.0-0' }}
+          </p>
+
+          <div class="d-flex gap-2">
+
+            <a
+              [routerLink]="['/applications', application.id]"
+              class="btn btn-outline-primary btn-sm">
+              View Details
+            </a>
+
+            <button
+              type="button"
+              class="btn btn-outline-danger btn-sm"
+              (click)="deleteApplication(application.id)">
+              Delete
+            </button>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
